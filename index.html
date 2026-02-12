@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | Auth</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="brand-panel" aria-label="Application introduction">
+      <p class="eyebrow">Task Manager</p>
+      <h1>Welcome back</h1>
+      <p class="muted">
+        Sign in to manage your tasks, track progress, and stay focused throughout your day.
+      </p>
+    </section>
+
+    <section class="auth-card" aria-label="Authentication forms">
+      <div class="auth-forms" id="authForms">
+        <article class="form-card" id="loginCard" aria-labelledby="login-heading">
+          <h2 id="login-heading">Login</h2>
+          <form id="loginForm" class="form-grid" novalidate>
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required />
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" placeholder="Enter password" required />
+
+            <button type="submit" class="btn btn-primary">Sign in</button>
+          </form>
+
+          <p class="form-switch-text">
+            Don't have an account?
+            <button type="button" class="form-switch-link" id="showRegisterLink">Create one</button>
+          </p>
+        </article>
+
+        <article class="form-card is-hidden" id="registerCard" aria-labelledby="register-heading">
+          <h2 id="register-heading">Register</h2>
+          <form id="registerForm" class="form-grid" novalidate>
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required />
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" name="password" placeholder="Create password" required />
+
+            <button type="submit" class="btn btn-secondary">Create account</button>
+          </form>
+
+          <p class="form-switch-text">
+            Already have an account?
+            <button type="button" class="form-switch-link" id="showLoginLink">Go to login</button>
+          </p>
+        </article>
+      </div>
+
+      <pre id="result" class="result-box" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

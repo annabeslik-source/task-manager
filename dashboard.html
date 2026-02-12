@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1>My Tasks</h1>
+      <p class="user-summary" id="userSummary" aria-live="polite"></p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="tasks-wrapper" aria-label="Task dashboard">
+      <article class="admin-panel" id="adminCreateSection" hidden>
+        <h2>Create Task</h2>
+        <form id="createTaskForm" class="task-form" novalidate>
+          <label for="taskTitle">Title</label>
+          <input type="text" id="taskTitle" placeholder="Task title" required />
+
+          <label for="taskDescription">Description</label>
+          <textarea id="taskDescription" rows="3" placeholder="Task description"></textarea>
+
+          <label for="taskAssignedTo">Assign To User</label>
+          <select id="taskAssignedTo" required>
+            <option value="">Select user</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary">Create task</button>
+        </form>
+      </article>
+
+      <div class="task-list" id="taskList"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h2>No tasks yet</h2>
+        <p>Your task list is empty. Add your first task to get started.</p>
+      </div>
+
+      <pre id="dashboardResult" class="result-box" hidden aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
